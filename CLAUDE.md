@@ -5,19 +5,31 @@
 ## Стек
 
 - Python 3.14, зависимости и venv — через `uv` (`uv add`, `uv run`, `uv sync`), не `pip`/`poetry`.
-- FastAPI (`fastapi[standard]`), точка входа `main:app`.
-- Запуск для разработки: `uv run fastapi dev main.py`.
+- FastAPI (`fastapi[standard]`), точка входа `app.main:app`.
+- SQLAlchemy 2.0 (async, `asyncpg`) + отдельные Pydantic-схемы (не SQLModel) — см. ниже.
+- Запуск для разработки: `uv run fastapi dev app/main.py`.
+- Локальная БД — Postgres, поднят локально (не в докере). Строка подключения — в `.env` (см. `.env.example`), не в коде.
 
 ## Структура проекта
 
 ```
 app/
   main.py           # сборка приложения: FastAPI(), include_router, lifespan, middleware
+  config.py         # Settings (pydantic-settings), читает .env
+  db.py             # async engine, async_sessionmaker, Base, get_session-зависимость
   routers/          # APIRouter по доменам/ресурсам, один модуль на ресурс
-  models/           # Pydantic-схемы запросов/ответов, один модуль на ресурс
+  models/           # SQLAlchemy ORM-модели (DeclarativeBase), один модуль на ресурс/таблицу
+  schemas/          # Pydantic-схемы запросов/ответов, один модуль на ресурс
 ```
 
-Точка входа — `app.main:app` (см. `[tool.fastapi]` в `pyproject.toml`). Новый ресурс = новый файл в `routers/` + `models/`, подключаемый через `app.include_router(...)` в `app/main.py`.
+Точка входа — `app.main:app` (см. `[tool.fastapi]` в `pyproject.toml`). Новый ресурс = ORM-модель в `models/` + Pydantic-схемы в `schemas/` + роутер в `routers/`, подключаемый через `app.include_router(...)` в `app/main.py`. Пример полного цикла — `models/item.py` + `schemas/item.py` + `routers/items.py`.
+
+## Работа с БД
+
+- ORM-модели (`models/`) и Pydantic-схемы (`schemas/`) — разные классы, не смешивать. У схем ответа `model_config = ConfigDict(from_attributes=True)`, чтобы строить их прямо из ORM-объектов.
+- Сессия — только через `Depends(get_session)` из `app/db.py`, не создавать сессии вручную внутри функций.
+- Таблицы создаются в `lifespan` через `Base.metadata.create_all` — годится, пока схема простая и без миграций. Если понадобятся миграции с историей изменений — переходить на Alembic, отдельным шагом, не раньше, чем понадобится.
+- Секреты/строка подключения — только в `.env` (в `.gitignore`), в `Settings` — не хардкодить.
 
 ## Идиомы FastAPI, которых нужно придерживаться
 

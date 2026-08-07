@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from app.models.root import Message
+from app.schemas.root import Message
 
 router = APIRouter()
 
