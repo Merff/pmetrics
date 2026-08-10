@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.db import engine
-from app.routers import items, metric_counters, root
+from app.routers import metric_counters, root
 
 
 @asynccontextmanager
@@ -16,5 +16,4 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
 app = FastAPI(lifespan=lifespan)
 
 app.include_router(root.router)
-app.include_router(items.router)
 app.include_router(metric_counters.router)

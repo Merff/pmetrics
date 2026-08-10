@@ -22,13 +22,13 @@ app/
   schemas/          # Pydantic-схемы запросов/ответов, один модуль на ресурс
 ```
 
-Точка входа — `app.main:app` (см. `[tool.fastapi]` в `pyproject.toml`). Новый ресурс = ORM-модель в `models/` + Pydantic-схемы в `schemas/` + роутер в `routers/`, подключаемый через `app.include_router(...)` в `app/main.py`. Пример полного цикла — `models/item.py` + `schemas/item.py` + `routers/items.py`.
+Точка входа — `app.main:app` (см. `[tool.fastapi]` в `pyproject.toml`). Новый ресурс = ORM-модель в `models/` + Pydantic-схемы в `schemas/` + роутер в `routers/`, подключаемый через `app.include_router(...)` в `app/main.py`. Пример полного цикла — `models/metric_counter.py` + `schemas/metric_counter.py` + `routers/metric_counters.py`.
 
 ## Работа с БД
 
 - ORM-модели (`models/`) и Pydantic-схемы (`schemas/`) — разные классы, не смешивать. У схем ответа `model_config = ConfigDict(from_attributes=True)`, чтобы строить их прямо из ORM-объектов.
 - Сессия — только через `Depends(get_session)` из `app/db.py`, не создавать сессии вручную внутри функций.
-- Таблицы создаются в `lifespan` через `Base.metadata.create_all` — годится, пока схема простая и без миграций. Если понадобятся миграции с историей изменений — переходить на Alembic, отдельным шагом, не раньше, чем понадобится.
+- Миграции через Alembic.
 - Секреты/строка подключения — только в `.env` (в `.gitignore`), в `Settings` — не хардкодить.
 
 ## Идиомы FastAPI, которых нужно придерживаться
