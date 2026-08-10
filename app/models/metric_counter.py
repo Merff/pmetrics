@@ -38,7 +38,5 @@ class MetricCounter(Base):
     api_register_block_ua: Mapped[int] = mapped_column(default=0, server_default="0")
     api_register_block_tls: Mapped[int] = mapped_column(default=0, server_default="0")
     created_at: Mapped[datetime.datetime] = mapped_column(DateTime(), server_default=func.now())
-    updated_at: Mapped[datetime.datetime] = mapped_column(
-        DateTime(), server_default=func.now(), onupdate=func.now()
-    )
+    updated_at: Mapped[datetime.datetime] = mapped_column(DateTime(), server_default=func.now(), onupdate=func.now())
     client_uuid: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True))

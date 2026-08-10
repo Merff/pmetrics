@@ -15,7 +15,7 @@ TEST_DATABASE_URL = os.environ["DATABASE_URL_TEST"]
 
 
 @pytest_asyncio.fixture
-async def session() -> AsyncGenerator[AsyncSession, None]:
+async def session() -> AsyncGenerator[AsyncSession]:
     engine = create_async_engine(TEST_DATABASE_URL)
     async_session_maker = async_sessionmaker(engine, expire_on_commit=False)
 
@@ -31,8 +31,8 @@ async def session() -> AsyncGenerator[AsyncSession, None]:
 
 
 @pytest_asyncio.fixture
-async def client(session: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
-    async def override_get_session() -> AsyncGenerator[AsyncSession, None]:
+async def client(session: AsyncSession) -> AsyncGenerator[AsyncClient]:
+    async def override_get_session() -> AsyncGenerator[AsyncSession]:
         yield session
 
     app.dependency_overrides[get_session] = override_get_session

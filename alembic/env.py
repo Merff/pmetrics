@@ -6,7 +6,6 @@ from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from alembic import context
-
 from app import models as models  # noqa: F401  (регистрирует таблицы в Base.metadata)
 from app.config import settings
 from app.db import Base

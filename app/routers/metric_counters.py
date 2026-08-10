@@ -44,7 +44,9 @@ CHART_AGGREGATES: dict[str, ColumnElement[int]] = {
     "landing_no_return": _LANDING_NO_RETURN,
     "captcha_abandoned": _CAPTCHA_ABANDONED,
     "simple_bot_estimate": _LANDING_NO_RETURN + _CAPTCHA_ABANDONED,
-    "direct_api_abuse": func.sum(MetricCounter.api_register_scam) + func.sum(MetricCounter.api_analyze_scam),
+    "direct_api_abuse": (
+        func.sum(MetricCounter.api_register_scam) + func.sum(MetricCounter.api_analyze_scam)
+    ),
     "browser_signals_block": (
         func.sum(MetricCounter.api_register_token_block_signals)
         + func.sum(MetricCounter.api_analyze_block_token_signals)
