@@ -3,7 +3,7 @@ name = "pmetrics"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.14.6"
+requires-python = "==3.14.6"
 dependencies = [
     "alembic>=1.19.0",
     "asyncpg>=0.31.0",
@@ -20,8 +20,12 @@ entrypoint = "app.main:app"
 asyncio_mode = "auto"
 pythonpath = ["."]
 
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+
 [dependency-groups]
 dev = [
+    "mypy>=2.3.0",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
 ]
