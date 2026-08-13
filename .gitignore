@@ -15,3 +15,7 @@ wheels/
 
 # Text Editor
 pmetrics.sublime-project
+
+# Claude Code local settings
+.claude/
+CLAUDE.md
